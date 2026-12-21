@@ -1,0 +1,85 @@
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1c2333;
+  --muted: #5b6477;
+  --line: #d9deea;
+  --accent: #3b5bdb;
+  --accent-soft: #dbe4ff;
+  --danger: #c92a2a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.emi {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 30px rgba(28, 35, 51, 0.08);
+}
+
+.emi h2 { margin: 0 0 16px; font-size: 1.25rem; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 0.85rem; color: var(--muted); }
+
+.field input,
+.field select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.field.has-error input { border-color: var(--danger); }
+.error { margin: 0; font-size: 0.8rem; color: var(--danger); }
+
+.tenure-row { display: grid; grid-template-columns: 1fr 110px; gap: 12px; }
+
+.results {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.result-main { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; }
+.result-main span { font-size: 0.85rem; color: var(--muted); }
+.result-main strong { font-size: 1.9rem; color: var(--accent); }
+
+.result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 14px; }
+.result-grid dt { font-size: 0.8rem; color: var(--muted); }
+.result-grid dd { margin: 2px 0 0; font-weight: 600; }
+
+.bar { height: 10px; border-radius: 99px; background: #ffd8a8; overflow: hidden; }
+.bar-principal { display: block; height: 100%; background: var(--accent); }
+
+.legend { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 4px 0 12px; }
+.dot:first-child { margin-left: 0; }
+.dot.principal { background: var(--accent); }
+.dot.interest { background: #ffd8a8; }
+
+.placeholder { color: var(--muted); margin: 0; }
