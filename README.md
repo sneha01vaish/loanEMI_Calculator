@@ -9,7 +9,6 @@ A small React component that calculates a loan's monthly EMI and total interest.
 ```bash
 npm install
 npm run dev     # open the URL Vite prints
-npm test        # unit tests for the EMI maths and validation
 npm run build   # production build
 ```
 
