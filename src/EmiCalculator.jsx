@@ -7,7 +7,8 @@ import {
 } from "./emi.js";
 import "./EmiCalculator.css";
 
-const DEFAULTS = { amount: "1000000", rate: "10", tenure: "5", unit: "years" };
+// Fields start empty so the user has to enter their own values.
+const DEFAULTS = { amount: "", rate: "", tenure: "", unit: "years" };
 
 export default function EmiCalculator({ defaults = {} }) {
   const [values, setValues] = useState({ ...DEFAULTS, ...defaults });
@@ -64,15 +65,20 @@ export default function EmiCalculator({ defaults = {} }) {
     <section className="emi" aria-labelledby="emi-title">
       <h2 id="emi-title">Loan EMI Calculator</h2>
 
-      <form onSubmit={(e) => e.preventDefault()} noValidate>
-        {field("amount", "Loan amount (₹)")}
-        {field("rate", "Interest rate (% per year)")}
+      <form onSubmit={(e) => e.preventDefault()} noValidate autoComplete="off">
+        {field("amount", "Loan amount (₹)", { placeholder: "e.g. 1000000" })}
+        {field("rate", "Interest rate (% per year)", { placeholder: "e.g. 10" })}
 
         <div className="tenure-row">
-          {field("tenure", "Tenure")}
+          {field("tenure", "Tenure", { placeholder: "e.g. 5" })}
           <div className="field">
             <label htmlFor="unit">Unit</label>
-            <select id="unit" value={values.unit} onChange={onChange("unit")}>
+            <select
+              id="unit"
+              value={values.unit}
+              onChange={onChange("unit")}
+              autoComplete="off"
+            >
               <option value="years">Years</option>
               <option value="months">Months</option>
             </select>
@@ -110,7 +116,9 @@ export default function EmiCalculator({ defaults = {} }) {
             </p>
           </>
         ) : (
-          <p className="placeholder">Fix the highlighted fields to see your EMI.</p>
+          <p className="placeholder">
+            Enter loan amount, interest rate and tenure to see your EMI.
+          </p>
         )}
       </div>
     </section>
