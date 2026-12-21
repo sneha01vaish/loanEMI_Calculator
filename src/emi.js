@@ -1,7 +1,8 @@
+
 export const LIMITS = {
   amount: { min: 10000, max: 100000000 }, 
-  rate: { min: 0, max: 90 },
-  months: { min: 1, max: 1180 }, 
+  rate: { min: 0, max: 40 },
+  months: { min: 1, max: 1200 }, 
 };
 
 const inr = new Intl.NumberFormat("en-IN", {
@@ -10,13 +11,19 @@ const inr = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 2,
 });
 
+const inrWhole = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 0,
+});
+
 export const formatINR = (n) => inr.format(n);
+export const formatINRWhole = (n) => inrWhole.format(n);
 
 export function parseTenureMonths(tenure, unit) {
   const n = Number(tenure);
   return unit === "years" ? n * 12 : n;
 }
-
 
 
 export function calculateEmi(principal, annualRatePercent, months) {
